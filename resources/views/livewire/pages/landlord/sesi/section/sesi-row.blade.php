@@ -1,7 +1,7 @@
 {{--
     Baris tabel Log Sesi. READ-ONLY.
 
-    🔴 Tidak ada `core-shared-components::item-actions` di sini, dan tidak ada
+    🔴 Tidak ada `core.shared-components.item-actions` di sini, dan tidak ada
     `deleteEvent` di tabel. Satu baris = laporan sesi scraper; kalau Bale bisa
     menghapusnya, log ini berhenti bisa dipercaya sebagai catatan "apa yang
     pernah dijalankan scraper".
