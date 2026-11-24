@@ -23,11 +23,11 @@ use Bale\Srikandi\Livewire\Pages\Landlord\Client\Form as ClientForm;
 use Bale\Srikandi\Models\SrikandiClient;
 use Bale\Srikandi\Models\SrikandiNotifyRecipient;
 use Bale\Srikandi\Support\OtpPhone;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshTestDatabaseSafely;
 use Livewire\Livewire;
 use Spatie\Permission\Models\Permission;
 
-uses(RefreshDatabase::class);
+uses(RefreshTestDatabaseSafely::class);
 
 require_once __DIR__.'/../helpers.php';
 

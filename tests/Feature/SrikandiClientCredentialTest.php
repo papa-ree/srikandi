@@ -28,10 +28,10 @@ use Bale\Srikandi\Models\SrikandiClient;
 use Bale\Srikandi\Support\BlindIndex;
 use Bale\Wara\WaraServiceProvider;
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshTestDatabaseSafely;
 use Spatie\Activitylog\Models\Activity;
 
-uses(RefreshDatabase::class);
+uses(RefreshTestDatabaseSafely::class);
 
 require_once __DIR__.'/../helpers.php';
 

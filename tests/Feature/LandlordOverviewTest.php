@@ -35,11 +35,11 @@ use Bale\Srikandi\Models\SrikandiNaskahKeluar;
 use Bale\Srikandi\Models\SrikandiNotifyRecipient;
 use Bale\Srikandi\Models\SrikandiSessionSnapshot;
 use Bale\Srikandi\Support\OtpPhone;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshTestDatabaseSafely;
 use Livewire\Livewire;
 use Spatie\Permission\Models\Permission;
 
-uses(RefreshDatabase::class);
+uses(RefreshTestDatabaseSafely::class);
 
 require_once __DIR__.'/../helpers.php';
 

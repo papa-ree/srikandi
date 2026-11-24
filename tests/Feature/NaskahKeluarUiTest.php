@@ -25,12 +25,12 @@ use Bale\Srikandi\Livewire\Pages\Landlord\NaskahKeluar\Detail as NaskahKeluarDet
 use Bale\Srikandi\Livewire\Pages\Landlord\NaskahKeluar\Section\NaskahKeluarHeader;
 use Bale\Srikandi\Livewire\Pages\Landlord\NaskahKeluar\Section\NaskahKeluarTable;
 use Bale\Srikandi\Models\SrikandiNaskahKeluar;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshTestDatabaseSafely;
 use Illuminate\Support\Str;
 use Livewire\Livewire;
 use Spatie\Permission\Models\Permission;
 
-uses(RefreshDatabase::class);
+uses(RefreshTestDatabaseSafely::class);
 
 require_once __DIR__.'/../helpers.php';
 

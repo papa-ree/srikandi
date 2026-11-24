@@ -18,11 +18,11 @@
 use Bale\Srikandi\Models\SrikandiOtpState;
 use Bale\Srikandi\Support\BlindIndex;
 use Illuminate\Database\QueryException;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshTestDatabaseSafely;
 
 require_once __DIR__.'/../helpers.php';
 
-uses(RefreshDatabase::class)
+uses(RefreshTestDatabaseSafely::class)
     ->beforeEach(srikandiSetup());
 
 function otpState(array $overrides = []): SrikandiOtpState

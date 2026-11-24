@@ -22,11 +22,11 @@ use Bale\Srikandi\Models\SrikandiNaskah;
 use Bale\Srikandi\Models\SrikandiNaskahKeluar;
 use Bale\Srikandi\Support\OverviewPeriod;
 use Bale\Srikandi\Support\OverviewReport;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshTestDatabaseSafely;
 use Livewire\Livewire;
 use Spatie\Permission\Models\Permission;
 
-uses(RefreshDatabase::class);
+uses(RefreshTestDatabaseSafely::class);
 
 require_once __DIR__.'/../helpers.php';
 

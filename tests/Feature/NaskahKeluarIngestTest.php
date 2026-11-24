@@ -3,13 +3,13 @@
 use Bale\Srikandi\Models\SrikandiClient;
 use Bale\Srikandi\Models\SrikandiNaskah;
 use Bale\Srikandi\Models\SrikandiNaskahKeluar;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshTestDatabaseSafely;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
 require_once __DIR__.'/../helpers.php';
 
-uses(RefreshDatabase::class)
+uses(RefreshTestDatabaseSafely::class)
     ->beforeEach(function () {
         // `srikandiSetup()` mengembalikan Closure yang memakai `$this`, jadi
         // harus dipanggil dalam konteks test — bukan `srikandiSetup()` polos.

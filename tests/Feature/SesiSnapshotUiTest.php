@@ -25,12 +25,12 @@ use Bale\Srikandi\Livewire\Pages\Landlord\Sesi\Detail as SesiDetail;
 use Bale\Srikandi\Livewire\Pages\Landlord\Sesi\Section\SesiHeader;
 use Bale\Srikandi\Livewire\Pages\Landlord\Sesi\Section\SesiTable;
 use Bale\Srikandi\Models\SrikandiSessionSnapshot;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshTestDatabaseSafely;
 use Illuminate\Support\Str;
 use Livewire\Livewire;
 use Spatie\Permission\Models\Permission;
 
-uses(RefreshDatabase::class);
+uses(RefreshTestDatabaseSafely::class);
 
 require_once __DIR__.'/../helpers.php';
 

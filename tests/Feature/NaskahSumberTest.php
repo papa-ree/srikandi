@@ -17,12 +17,12 @@
 
 use Bale\Srikandi\Models\SrikandiNaskah;
 use Illuminate\Database\QueryException;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshTestDatabaseSafely;
 use Illuminate\Support\Facades\DB;
 
 require_once __DIR__.'/../helpers.php';
 
-uses(RefreshDatabase::class)
+uses(RefreshTestDatabaseSafely::class)
     ->beforeEach(srikandiSetup());
 
 function naskahRow(string $sumber, string $nomor, int $tahun = 2026, array $extra = []): array

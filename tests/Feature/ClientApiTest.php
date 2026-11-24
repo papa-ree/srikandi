@@ -25,12 +25,12 @@
  */
 
 use Bale\Srikandi\Models\SrikandiClient;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshTestDatabaseSafely;
 use Spatie\Activitylog\Models\Activity;
 
 require_once __DIR__.'/../helpers.php';
 
-uses(RefreshDatabase::class)
+uses(RefreshTestDatabaseSafely::class)
     ->beforeEach(srikandiSetup());
 
 function clientRow(string $slug = 'uji-client', array $credentials = [], array $extra = []): SrikandiClient

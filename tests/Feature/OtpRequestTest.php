@@ -2,12 +2,12 @@
 
 use Bale\Srikandi\Models\SrikandiOtpState;
 use Bale\Wara\Support\SendPacer;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshTestDatabaseSafely;
 use Illuminate\Support\Facades\Http;
 
 require_once __DIR__.'/../helpers.php';
 
-uses(RefreshDatabase::class)
+uses(RefreshTestDatabaseSafely::class)
     ->beforeEach(srikandiSetup());
 
 describe('POST /otp-request (spec §5.1)', function () {

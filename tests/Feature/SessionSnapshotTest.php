@@ -29,13 +29,13 @@ use Bale\Srikandi\Models\SrikandiClient;
 use Bale\Srikandi\Models\SrikandiNaskah;
 use Bale\Srikandi\Models\SrikandiNaskahKeluar;
 use Bale\Srikandi\Models\SrikandiSessionSnapshot;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshTestDatabaseSafely;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
 require_once __DIR__.'/../helpers.php';
 
-uses(RefreshDatabase::class)->beforeEach(srikandiSetup());
+uses(RefreshTestDatabaseSafely::class)->beforeEach(srikandiSetup());
 
 /**
  * Payload satu sesi, mengikuti `SessionSnapshot` di `client-bale.ts`

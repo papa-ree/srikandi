@@ -1,5 +1,7 @@
 <?php
 
+use Tests\Concerns\RefreshTestDatabaseSafely;
+
 /*
 |--------------------------------------------------------------------------
 | Helper test bale/srikandi
@@ -31,7 +33,7 @@ use Illuminate\Support\Str;
 /**
  * Setup bersama, dipasang di tiap file test lewat:
  *
- *     uses(RefreshDatabase::class)->beforeEach(srikandiSetup());
+ *     uses(RefreshTestDatabaseSafely::class)->beforeEach(srikandiSetup());
  *
  * 🔴 Kenapa closure, bukan `beforeEach()` di dalam file yang di-`require`?
  *

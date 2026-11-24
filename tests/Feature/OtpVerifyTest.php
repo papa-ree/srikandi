@@ -1,11 +1,11 @@
 <?php
 
 use Bale\Srikandi\Models\SrikandiOtpState;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshTestDatabaseSafely;
 
 require_once __DIR__.'/../helpers.php';
 
-uses(RefreshDatabase::class)
+uses(RefreshTestDatabaseSafely::class)
     ->beforeEach(srikandiSetup());
 
 describe('POST /otp-verify (spec §5.3)', function () {

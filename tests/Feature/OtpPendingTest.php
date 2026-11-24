@@ -2,11 +2,11 @@
 
 use Bale\Srikandi\Models\SrikandiOtpState;
 use Bale\Wara\Models\WaraLog;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshTestDatabaseSafely;
 
 require_once __DIR__.'/../helpers.php';
 
-uses(RefreshDatabase::class)
+uses(RefreshTestDatabaseSafely::class)
     ->beforeEach(srikandiSetup());
 
 // `seedIncoming()` pindah ke `helpers.php`. Semula dideklarasikan di file ini

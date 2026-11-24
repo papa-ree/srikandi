@@ -4,12 +4,12 @@ use Bale\Srikandi\Listeners\HandleIncomingMessage;
 use Bale\Srikandi\Models\SrikandiOtpState;
 use Bale\Srikandi\Support\OtpPhone;
 use Bale\Wara\Events\WaraIncomingMessage;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshTestDatabaseSafely;
 use Illuminate\Support\Facades\Event;
 
 require_once __DIR__.'/../helpers.php';
 
-uses(RefreshDatabase::class)
+uses(RefreshTestDatabaseSafely::class)
     ->beforeEach(srikandiSetup());
 
 function incoming(

@@ -8,13 +8,13 @@ use Bale\Wara\Models\WaraClient;
 use Bale\Wara\Models\WaraLog;
 use Bale\Wara\Models\WaraRoute;
 use Bale\Wara\Models\WaraSession;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshTestDatabaseSafely;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 
 require_once __DIR__.'/../helpers.php';
 
-uses(RefreshDatabase::class)
+uses(RefreshTestDatabaseSafely::class)
     ->beforeEach(srikandiSetup());
 
 /**

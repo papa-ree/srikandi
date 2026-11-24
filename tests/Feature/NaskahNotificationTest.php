@@ -4,14 +4,14 @@ use Bale\Srikandi\Models\SrikandiClient;
 use Bale\Srikandi\Models\SrikandiNotifyRecipient;
 use Bale\Srikandi\Notifications\NaskahBaruDiterima;
 use Bale\Srikandi\Support\OtpPhone;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshTestDatabaseSafely;
 use Illuminate\Notifications\AnonymousNotifiable;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Notification;
 
 require_once __DIR__.'/../helpers.php';
 
-uses(RefreshDatabase::class)
+uses(RefreshTestDatabaseSafely::class)
     ->beforeEach(function () {
         // `srikandiSetup()` mengembalikan Closure yang memakai `$this`, jadi
         // harus dipanggil dalam konteks test — bukan `srikandiSetup()` polos.

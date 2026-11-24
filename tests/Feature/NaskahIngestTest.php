@@ -2,13 +2,13 @@
 
 use Bale\Srikandi\Models\SrikandiClient;
 use Bale\Srikandi\Models\SrikandiNaskah;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshTestDatabaseSafely;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
 require_once __DIR__.'/../helpers.php';
 
-uses(RefreshDatabase::class)
+uses(RefreshTestDatabaseSafely::class)
     // 🔴 Client `default` dibuat oleh `srikandiSetup()`, bukan di sini.
     //
     // Endpoint menolak `sumber` yang slug-nya tidak ada di `srikandi_clients`,

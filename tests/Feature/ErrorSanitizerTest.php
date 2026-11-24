@@ -14,11 +14,11 @@
 
 use Bale\Srikandi\Models\SrikandiClient;
 use Bale\Srikandi\Support\ErrorSanitizer;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshTestDatabaseSafely;
 
 require_once __DIR__.'/../helpers.php';
 
-uses(RefreshDatabase::class)
+uses(RefreshTestDatabaseSafely::class)
     ->beforeEach(srikandiSetup());
 
 function sanitizerClient(): SrikandiClient
