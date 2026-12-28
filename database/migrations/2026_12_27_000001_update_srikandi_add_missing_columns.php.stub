@@ -1,0 +1,39 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+/**
+ * Kolom yang tidak dimiliki instalasi lama: migrasi pembuat tabelnya diubah
+ * setelah dirilis, dan publish melewati file yang sudah ada.
+ */
+return new class extends Migration
+{
+    public function up(): void
+    {
+        $columns = [
+            'srikandi_clients' => [
+                'notify_baseline_at' => fn (Blueprint $table) => $table->timestamp('notify_baseline_at')->nullable(),
+                'notify_pending_count' => fn (Blueprint $table) => $table->unsignedInteger('notify_pending_count')->default(0),
+                'notify_pending_naskah' => fn (Blueprint $table) => $table->json('notify_pending_naskah')->nullable(),
+            ],
+            'srikandi_session_snapshots' => [
+                'error_message' => fn (Blueprint $table) => $table->text('error_message')->nullable(),
+            ],
+        ];
+
+        foreach ($columns as $tableName => $definitions) {
+            foreach ($definitions as $column => $define) {
+                if (! Schema::hasColumn($tableName, $column)) {
+                    Schema::table($tableName, $define);
+                }
+            }
+        }
+    }
+
+    public function down(): void
+    {
+        // Tidak menghapus kolom: pada instalasi baru sebagian dibuat migrasi awal.
+    }
+};
