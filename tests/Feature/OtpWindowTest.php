@@ -217,7 +217,7 @@ describe('kontrak v2: otp-pending dibatasi opened_at (spec §5.0b)', function ()
 
         $windowA = $this->postJson('/api/v1/srikandi/otp-request', [
             'sumber' => 'default',
-            'purpose' => 'otp', 'session_key' => 'a',
+            'purpose' => 'otp',
         ], asScraper())->json('request_id');
 
         // Jendela kedua untuk nomor/device lain yang sudah lewat.

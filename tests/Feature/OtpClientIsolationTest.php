@@ -143,16 +143,11 @@ describe('dua client, satu nomor yang sama persis', function () {
     it('otp-pending milik client lain tidak terlihat', function () {
         config()->set('wara.cooldown_seconds', 0);
 
-        seedSendableDevice();
+        // Device rute OTP harus sama dengan penerima pesan di `seedIncoming()`.
+        seedSendableDevice(otpTestDeviceId());
 
         $first = $this->postJson('/api/v1/srikandi/otp-request', [
             'sumber' => 'default',
-            'phone' => '628123456789',
-            // Wajib untuk polling: `otp-pending` membaca `device_id` dari
-            // `session_key`. Tanpa itu endpoint sengaja mengembalikan
-            // `replies: []`, dan test ini tidak bisa membedakan kebocoran dari
-            // "tidak ada device yang memegang jendela".
-            'session_key' => otpTestDeviceId(),
         ], asScraper())->assertCreated();
 
         // 🔴 Pesan WhatsApp harus disemai, kalau tidak test ini hampa.

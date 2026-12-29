@@ -39,8 +39,8 @@ class OtpRequestController extends SrikandiController
                 Rule::exists('srikandi_clients', 'slug'),
             ],
             'phone' => ['nullable', 'string', 'max:32'],
-            'purpose' => ['nullable', 'string', 'max:32'],
-            'session_key' => ['nullable', 'string', 'max:191'],
+            // Purpose memilih device yang pesan masuknya dibaca, jadi tidak boleh bebas.
+            'purpose' => ['nullable', 'string', Rule::in(['otp', config('srikandi.otp.default_purpose')])],
         ]);
 
         /*
@@ -68,17 +68,16 @@ class OtpRequestController extends SrikandiController
 
         $phone = $validated['phone'] ?? null;
         $purpose = $validated['purpose'] ?? null;
-        $sessionKey = $validated['session_key'] ?? null;
 
         try {
             if ($phone !== null && trim($phone) !== '') {
-                $state = $otp->requestOtp($sumber, $phone, $purpose, $sessionKey);
+                $state = $otp->requestOtp($sumber, $phone, $purpose);
             } else {
                 // Argumen kedua `openWindow()` adalah `$rawPhone`, dan sengaja
                 // NULL di sini: justru emptiness-nya yang memilih jalur jendela.
                 // Mengoper `$purpose` ke posisi itu akan membuat purpose ikut
                 // diperlakukan sebagai nomor telepon.
-                $state = $otp->openWindow($sumber, null, $purpose, $sessionKey);
+                $state = $otp->openWindow($sumber, null, $purpose);
             }
         } catch (SrikandiException $e) {
             return $this->failure($e);

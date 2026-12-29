@@ -122,20 +122,31 @@ describe('POST /otp-request (spec §5.1)', function () {
             ->and($state->state)->toBe(SrikandiOtpState::STATE_EXPIRED);
     });
 
-    it('menuliskan session_key yang diberikan scraper', function () {
+    it('mengabaikan session_key dari permintaan, dengan maupun tanpa phone', function (array $extra, ?string $expected) {
         seedSendableDevice();
 
         $this->postJson('/api/v1/srikandi/otp-request', [
             'sumber' => 'default',
-            'phone' => '628123456789',
             'purpose' => 'otp',
-            'session_key' => 'wago-prod',
+            'session_key' => 'device-lain',
+            ...$extra,
         ], asScraper())->assertCreated();
 
-        $state = SrikandiOtpState::query()->first();
+        expect(SrikandiOtpState::query()->sole()->session_key)->toBe($expected);
+    })->with([
+        'jendela scraper' => [[], 'dev-1'],
+        'phone eksplisit' => [['phone' => '628123456789'], null],
+    ]);
 
-        expect($state->session_key)->toBe('wago-prod')
-            ->and($state->purpose)->toBe('otp');
+    it('menolak purpose selain OTP walau rutenya ada', function () {
+        seedSendableDevice(deviceId: 'dev-aduan', purpose: 'aduan');
+
+        $this->postJson('/api/v1/srikandi/otp-request', [
+            'sumber' => 'default',
+            'purpose' => 'aduan',
+        ], asScraper())->assertStatus(422);
+
+        expect(SrikandiOtpState::query()->count())->toBe(0);
     });
 });
 

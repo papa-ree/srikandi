@@ -76,7 +76,6 @@ class OtpService
         string $sumber,
         ?string $rawPhone = null,
         ?string $purpose = null,
-        ?string $sessionKey = null,
     ): SrikandiOtpState {
         $purpose = $this->resolvePurpose($purpose);
 
@@ -94,7 +93,7 @@ class OtpService
             'purpose' => $purpose,
             'phone' => $phone,
             'state' => SrikandiOtpState::STATE_PENDING,
-            'session_key' => $sessionKey ?? $deviceId,
+            'session_key' => $deviceId,
             'attempts' => 0,
             'opened_at' => now(),
             'expires_at' => now()->addMinutes((int) config('srikandi.otp.ttl_minutes', 5)),
@@ -288,7 +287,6 @@ class OtpService
         string $sumber,
         string $rawPhone,
         ?string $purpose = null,
-        ?string $sessionKey = null,
     ): SrikandiOtpState {
         $phone = $this->requirePhone($rawPhone);
         $purpose = $this->resolvePurpose($purpose);
@@ -307,7 +305,6 @@ class OtpService
             'purpose' => $purpose,
             'phone' => $phone,
             'state' => SrikandiOtpState::STATE_PENDING,
-            'session_key' => $sessionKey,
             'attempts' => 0,
             'opened_at' => now(),
             'expires_at' => now()->addMinutes((int) config('srikandi.otp.ttl_minutes', 5)),
@@ -361,7 +358,6 @@ class OtpService
                 // `WARA_DEFAULT_DEVICE_ID`, yang di test selalu kosong, dan
                 // hasilnya 422 padahal device `purpose=otp` ada dan siap.
                 $deviceId,
-                sessionKey: $state->session_key,
             );
         } catch (\Throwable $e) {
             $state->forceFill([
