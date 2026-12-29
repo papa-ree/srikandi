@@ -6,6 +6,7 @@ use Bale\Srikandi\Exceptions\SrikandiException;
 use Bale\Srikandi\Models\SrikandiOtpState;
 use Bale\Srikandi\Support\OtpCode;
 use Bale\Srikandi\Support\OtpPhone;
+use Bale\Srikandi\Support\PhoneMask;
 use Bale\Wara\Exceptions\CooldownException;
 use Bale\Wara\Exceptions\WaraException;
 use Bale\Wara\Models\WaraRoute;
@@ -554,7 +555,7 @@ class OtpService
          */
         Log::warning('Srikandi: percobaan verifikasi OTP gagal.', [
             'state_id' => $state->id,
-            'phone' => $state->phone,
+            'phone' => PhoneMask::mask($state->phone),
             'attempts' => $attempts,
             'state' => $state->state,
             'session_key' => $state->session_key,

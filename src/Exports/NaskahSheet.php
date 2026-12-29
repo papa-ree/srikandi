@@ -3,16 +3,20 @@
 namespace Bale\Srikandi\Exports;
 
 use Maatwebsite\Excel\Concerns\FromArray;
+use Maatwebsite\Excel\Concerns\WithCustomValueBinder;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithTitle;
+use PhpOffice\PhpSpreadsheet\Cell\StringValueBinder;
 
 /**
  * Satu sheet daftar naskah (masuk atau keluar).
  *
  * Menerima bagian laporan apa adanya supaya tidak ada pemetaan kolom kedua yang
  * bisa berbeda dari PDF.
+ *
+ * StringValueBinder: teks yang diawali "=" tetap teks, bukan rumus.
  */
-final class NaskahSheet implements FromArray, WithHeadings, WithTitle
+final class NaskahSheet extends StringValueBinder implements FromArray, WithCustomValueBinder, WithHeadings, WithTitle
 {
     /**
      * @param  array{title: string, columns: list<string>, headings: list<string>, rows: list<array<string, string>>, total: int}  $section

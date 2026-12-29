@@ -15,6 +15,7 @@
  */
 
 use App\Models\User;
+use Bale\Srikandi\Exports\NaskahSheet;
 use Bale\Srikandi\Livewire\Pages\Landlord\Overview\Index as OverviewIndex;
 use Bale\Srikandi\Livewire\Pages\Landlord\Overview\Section\OverviewCharts;
 use Bale\Srikandi\Livewire\Pages\Landlord\Overview\Section\OverviewMetrics;
@@ -24,6 +25,10 @@ use Bale\Srikandi\Support\OverviewPeriod;
 use Bale\Srikandi\Support\OverviewReport;
 use Tests\Concerns\RefreshTestDatabaseSafely;
 use Livewire\Livewire;
+use Maatwebsite\Excel\Excel as ExcelFormat;
+use Maatwebsite\Excel\Facades\Excel;
+use PhpOffice\PhpSpreadsheet\Cell\DataType;
+use PhpOffice\PhpSpreadsheet\IOFactory;
 use Spatie\Permission\Models\Permission;
 
 uses(RefreshTestDatabaseSafely::class);
@@ -156,6 +161,20 @@ describe('Route export', function () {
             ->toContain('spreadsheetml')
             ->and($response->headers->get('content-disposition'))
             ->toContain('overview-srikandi-2026-08.xlsx');
+    });
+
+    it('menulis isi naskah sebagai teks, bukan rumus', function () {
+        exportNaskah('A/1', '2026-08-05')->update(['hal' => '=1+1']);
+
+        $report = new OverviewReport(OverviewPeriod::fromQuery('2026-08', null, null));
+        $path = tempnam(sys_get_temp_dir(), 'srikandi');
+        file_put_contents($path, Excel::raw(new NaskahSheet($report->masuk()), ExcelFormat::XLSX));
+
+        $cell = IOFactory::load($path)->getActiveSheet()->getCell('E2');
+        unlink($path);
+
+        expect($cell->getValue())->toBe('=1+1')
+            ->and($cell->getDataType())->toBe(DataType::TYPE_STRING);
     });
 
     it('memakai rentang tanggal, bukan bulan, saat keduanya dikirim', function () {

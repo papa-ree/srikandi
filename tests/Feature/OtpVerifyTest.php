@@ -1,6 +1,7 @@
 <?php
 
 use Bale\Srikandi\Models\SrikandiOtpState;
+use Illuminate\Support\Facades\Log;
 use Tests\Concerns\RefreshTestDatabaseSafely;
 
 require_once __DIR__.'/../helpers.php';
@@ -61,6 +62,21 @@ describe('POST /otp-verify (spec §5.3)', function () {
 
         expect($state->refresh()->verified_at->toDateTimeString())
             ->toBe($firstVerifiedAt->toDateTimeString());
+    });
+
+    it('tidak mencatat nomor lengkap di log saat kode salah', function () {
+        Log::spy();
+        seedPendingOtp('628123456789', '123456');
+
+        $this->postJson('/api/v1/srikandi/otp-verify', [
+            'sumber' => 'default',
+            'phone' => '628123456789', 'code' => '999999',
+        ], asScraper())->assertStatus(422);
+
+        Log::shouldHaveReceived('warning')
+            ->withArgs(fn (string $message, array $context) => str_contains($message, 'verifikasi OTP gagal')
+                && $context['phone'] === '6281…6789')
+            ->once();
     });
 
     it('menaikkan attempts pada kode salah', function () {
