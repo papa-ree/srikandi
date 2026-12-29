@@ -4,6 +4,8 @@ namespace Bale\Srikandi\Services;
 
 use Bale\Srikandi\Models\SrikandiClient;
 use Bale\Srikandi\Notifications\NaskahBaruDiterima;
+use Bale\Srikandi\Notifications\PasswordPerluDiganti;
+use Bale\Srikandi\Notifications\ScraperMacet;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 
@@ -131,19 +133,15 @@ class NaskahNotifier
             return;
         }
 
-        if (! $client->notify_enabled || $client->notify_via !== 'whatsapp') {
-            return;
-        }
-
-        $this->kirimKePenerima($client, $pending, $naskah);
+        $this->kirimKePenerima($client, new NaskahBaruDiterima($client->nama, $pending, $naskah));
     }
 
     /**
-     * Kirim SATU notifikasi teragregasi ke SETIAP penerima aktif client.
+     * Kirim SATU notifikasi ke SETIAP penerima aktif client.
      *
      * 🔴 Satu notifikasi per penerima, bukan satu untuk semua.
      *
-     * `NaskahBaruDiterima` tidak menyimpan tujuan; tujuan ditentukan route
+     * Notifikasi tidak menyimpan tujuan; tujuan ditentukan route
      * `Notification::route('wara', ...)`. Jadi penerima banyak = beberapa kali
      * `notify()` dengan objek notifikasi yang sama. Dedup berdasarkan nilai
      * ternormalisasi supaya satu nomor yang tercatat dua kali (tidak mungkin
@@ -155,18 +153,19 @@ class NaskahNotifier
      * penerima adalah SATU-SATUNYA sumber; client tanpa penerima aktif tidak
      * mengirim apa pun. Diam di sini lebih benar daripada mengirim nomor OTP ke
      * tempat yang tidak diminta admin.
+     *
+     * @return int jumlah penerima yang dikirimi; 0 kalau notifikasi client mati
      */
-    private function kirimKePenerima(SrikandiClient $client, int $pending, array $naskah = []): void
+    public function kirimKePenerima(SrikandiClient $client, NaskahBaruDiterima|ScraperMacet|PasswordPerluDiganti $notification): int
     {
+        if (! $client->notify_enabled || $client->notify_via !== 'whatsapp') {
+            return 0;
+        }
+
         $recipients = $client->notifyRecipients()
             ->where('is_active', true)
             ->get();
 
-        if ($recipients->isEmpty()) {
-            return;
-        }
-
-        $notification = new NaskahBaruDiterima($client->nama, $pending, $naskah);
         $sudahDikirim = [];
 
         foreach ($recipients as $recipient) {
@@ -180,6 +179,8 @@ class NaskahNotifier
 
             Notification::route('wara', $tujuan)->notify($notification);
         }
+
+        return count($sudahDikirim);
     }
 
     /**

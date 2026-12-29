@@ -73,6 +73,12 @@ return [
 
     'notify' => [
         'baseline_grace_minutes' => (int) env('SRIKANDI_NOTIFY_BASELINE_GRACE_MINUTES', 15),
+
+        // Jeda terpanjang yang pulih sendiri umumnya di bawah 12 jam, jadi nilai lebih kecil sering salah alarm.
+        'stalled_after_hours' => (int) env('SRIKANDI_NOTIFY_STALLED_AFTER_HOURS', 12),
+
+        // Dihitung sejak kredensial terakhir disimpan. Srikandi pernah menolak password sebelum 90 hari.
+        'password_reminder_after_days' => (int) env('SRIKANDI_NOTIFY_PASSWORD_REMINDER_AFTER_DAYS', 70),
     ],
 
     /*

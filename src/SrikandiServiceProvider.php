@@ -3,11 +3,13 @@
 namespace Bale\Srikandi;
 
 use Bale\Srikandi\Commands\InstallCommand;
+use Bale\Srikandi\Commands\NotifyStalledScraperCommand;
 use Bale\Srikandi\Commands\PruneSessionSnapshotsCommand;
 use Bale\Srikandi\Commands\PublishMigrationCommand;
 use Bale\Srikandi\Listeners\HandleIncomingMessage;
 use Bale\Wara\Events\WaraIncomingMessage;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Schedule;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Livewire\Component as LivewireComponent;
@@ -22,6 +24,7 @@ class SrikandiServiceProvider extends ServiceProvider
 
         $this->commands([
             InstallCommand::class,
+            NotifyStalledScraperCommand::class,
             PruneSessionSnapshotsCommand::class,
             PublishMigrationCommand::class,
         ]);
@@ -42,6 +45,10 @@ class SrikandiServiceProvider extends ServiceProvider
         });
 
         $this->offerPublishing();
+
+        if ($this->app->runningInConsole()) {
+            Schedule::command('srikandi:notify-stalled')->hourly()->withoutOverlapping();
+        }
     }
 
     /**
